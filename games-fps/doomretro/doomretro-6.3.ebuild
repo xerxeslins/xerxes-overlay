@@ -25,6 +25,17 @@ src_install() {
 	# (Binário em /usr/bin e recursos em /usr/share/doomretro)
 	cmake_src_install
 
+	# Instala os ícones do upstream (res/doomretro.iconset) no tema
+	# hicolor, para o atalho do menu encontrá-los pelo nome "doomretro".
+	# Sem isso, o make_desktop_entry abaixo aponta para um ícone que
+	# não existe em /usr/share/icons e o menu mostra um ícone genérico.
+	newicon -s 16 "res/doomretro.iconset/icon_16x16.png" doomretro.png
+	newicon -s 32 "res/doomretro.iconset/icon_32x32.png" doomretro.png
+	newicon -s 64 "res/doomretro.iconset/icon_32x32@2x.png" doomretro.png
+	newicon -s 128 "res/doomretro.iconset/icon_128x128.png" doomretro.png
+	newicon -s 256 "res/doomretro.iconset/icon_256x256.png" doomretro.png
+	newicon -s 512 "res/doomretro.iconset/icon_512x512.png" doomretro.png
+
 	# Cria o ícone no menu de aplicativos do Linux
 	make_desktop_entry "doomretro" "DOOM Retro" "doomretro" "Game;ActionGame;"
 
